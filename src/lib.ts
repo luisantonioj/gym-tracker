@@ -1,0 +1,96 @@
+import type { Item, Session, SetEntry, State, Unit } from './types';
+
+export const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+
+/** Local YYYY-MM-DD (never UTC). */
+export const dayKey = (d: Date = new Date()) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+export const parseDay = (k: string) => {
+  const [y, m, d] = k.split('-').map(Number);
+  return new Date(y, m - 1, d);
+};
+export const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+/** Monday of the week containing d. */
+export const weekStart = (d: Date) => addDays(d, -((d.getDay() + 6) % 7));
+
+const fmtShort = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' });
+const fmtLong = new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+export const showDay = (k: string, long = false) => (long ? fmtLong : fmtShort).format(parseDay(k));
+export function relDay(k: string) {
+  const diff = Math.round((parseDay(dayKey()).getTime() - parseDay(k).getTime()) / 864e5);
+  if (diff === 0) return 'Today';
+  if (diff === 1) return 'Yesterday';
+  if (diff < 7) return `${diff} days ago`;
+  return showDay(k);
+}
+
+export const toUnit = (w: number, from: Unit, to: Unit) =>
+  from === to ? w : to === 'kg' ? w / 2.20462 : w * 2.20462;
+export const fmtW = (w: number | null, u: Unit) => (!w ? 'BW' : `${+w.toFixed(1)} ${u}`);
+export const step = (u: Unit) => (u === 'kg' ? 2.5 : 5);
+
+export const sortedSessions = (s: State) => [...s.sessions].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : (b.start ?? 0) - (a.start ?? 0)));
+
+/** Most recent logged item for an exercise, excluding the given session. */
+export function lastItem(s: State, ex: string, excludeId?: string): { item: Item; session: Session } | null {
+  for (const sess of sortedSessions(s)) {
+    if (sess.id === excludeId) continue;
+    const item = sess.items.find((i) => i.ex === ex && i.sets.some((x) => x.done));
+    if (item) return { item, session: sess };
+  }
+  return null;
+}
+
+export const doneSets = (i: Item) => i.sets.filter((x) => x.done);
+export const topSet = (i: Item): SetEntry | null =>
+  doneSets(i).reduce<SetEntry | null>((best, x) => {
+    if (!best) return x;
+    const a = toUnit(x.w ?? 0, x.u, 'kg'), b = toUnit(best.w ?? 0, best.u, 'kg');
+    return a > b || (a === b && (x.r ?? 0) > (best.r ?? 0)) ? x : best;
+  }, null);
+
+export const repsLine = (i: Item) => doneSets(i).map((x) => x.r ?? 0).join(' · ');
+export function summary(i: Item) {
+  const t = topSet(i);
+  if (!t) return '';
+  const ws = new Set(doneSets(i).map((x) => `${x.w ?? 0}${x.u}`));
+  return ws.size === 1 ? `${fmtW(t.w, t.u)} × ${repsLine(i)}` : doneSets(i).map((x) => `${fmtW(x.w, x.u)}×${x.r ?? 0}`).join(', ');
+}
+
+/** Simple double-progression hint: hit target reps on every set → go up one step. */
+export function hint(prev: Item | undefined): string | null {
+  if (!prev) return null;
+  const d = doneSets(prev);
+  if (d.length < 2) return null;
+  const t = topSet(prev)!;
+  const allHit = d.every((x) => (x.r ?? 0) >= prev.target && x.w === t.w);
+  if (allHit && t.w) return `You hit ${prev.target} reps on every set. Try ${fmtW(t.w + step(t.u), t.u)} today.`;
+  if (allHit && !t.w) return `All sets at ${prev.target}+ reps. Add reps or slow the tempo.`;
+  return null;
+}
+
+export const sessionVolume = (s: Session, unit: Unit) =>
+  s.items.reduce((v, i) => v + doneSets(i).reduce((a, x) => a + toUnit(x.w ?? 0, x.u, unit) * (x.r ?? 0), 0), 0);
+export const setCount = (s: Session) => s.items.reduce((n, i) => n + doneSets(i).length, 0);
+
+export function creatineStreak(c: Record<string, boolean>) {
+  let d = new Date();
+  if (!c[dayKey(d)]) d = addDays(d, -1);
+  let n = 0;
+  while (c[dayKey(d)]) { n++; d = addDays(d, -1); }
+  return n;
+}
+
+export function fmtDur(ms: number) {
+  const m = Math.floor(ms / 60000);
+  return m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m} min`;
+}
+
+export function download(name: string, text: string, type: string) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name;
+  document.body.append(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}

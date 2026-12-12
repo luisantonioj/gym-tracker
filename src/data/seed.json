@@ -1,0 +1,3429 @@
+{
+ "sessions": [
+  {
+   "id": "imp1",
+   "date": "2026-08-25",
+   "week": 1,
+   "est": false,
+   "items": [
+    {
+     "ex": "dumbbell-squat",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 10.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "dumbbell-chest-press",
+     "note": "struggling",
+     "target": 12,
+     "sets": [
+      {
+       "w": 10.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "shoulder-press",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "lat-pulldown",
+     "note": "from 30 to 40 lbs in last set",
+     "target": 12,
+     "sets": [
+      {
+       "w": 30.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "seated-cable-row",
+     "note": "40 lbs in all sets",
+     "target": 12,
+     "sets": [
+      {
+       "w": 30.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "decline-crunch",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "vertical-knee-raise",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "note": "",
+   "imported": true
+  },
+  {
+   "id": "imp2",
+   "date": "2026-08-27",
+   "week": 1,
+   "est": false,
+   "items": [
+    {
+     "ex": "dumbbell-squat",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 10.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "dumbbell-chest-press",
+     "note": "struggling, improve form",
+     "target": 12,
+     "sets": [
+      {
+       "w": 10.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "shoulder-press",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "lat-pulldown",
+     "note": "from 30 to 40 lbs in last set",
+     "target": 12,
+     "sets": [
+      {
+       "w": 30.0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "seated-cable-row",
+     "note": "30 lbs in all sets",
+     "target": 12,
+     "sets": [
+      {
+       "w": 30.0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "decline-crunch",
+     "note": "not struggling",
+     "target": 12,
+     "sets": [
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "vertical-knee-raise",
+     "note": "not struggling",
+     "target": 12,
+     "sets": [
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "note": "",
+   "imported": true
+  },
+  {
+   "id": "imp3",
+   "date": "2026-08-29",
+   "week": 1,
+   "est": false,
+   "items": [
+    {
+     "ex": "dumbbell-squat",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 10.0,
+       "u": "kg",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "kg",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "kg",
+       "r": 15,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "dumbbell-chest-press",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 10.0,
+       "u": "kg",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "kg",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "kg",
+       "r": 15,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "shoulder-press",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 5.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 5.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 5.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "lat-pulldown",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "seated-cable-row",
+     "note": "struggling",
+     "target": 12,
+     "sets": [
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "decline-crunch",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "vertical-knee-raise",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "note": "",
+   "imported": true
+  },
+  {
+   "id": "imp4",
+   "date": "2026-09-01",
+   "week": 2,
+   "est": true,
+   "items": [
+    {
+     "ex": "dumbbell-chest-press",
+     "note": "20 lb last set",
+     "target": 12,
+     "sets": [
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "incline-dumbbell-chest-press",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "chest-fly",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "triceps-pushdown",
+     "note": "30 lb first 2 sets",
+     "target": 12,
+     "sets": [
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "overhead-dumbbell-triceps-extension",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "note": "",
+   "imported": true
+  },
+  {
+   "id": "imp5",
+   "date": "2026-09-02",
+   "week": 2,
+   "est": true,
+   "items": [
+    {
+     "ex": "lat-pulldown",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "seated-cable-row",
+     "note": "40 lbs first 2 sets",
+     "target": 12,
+     "sets": [
+      {
+       "w": 30.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "triangle-seated-cable-row",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 30.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "shoulder-press",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 5.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 5.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 5.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "lateral-raise",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "reverse-fly",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 30.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "note": "",
+   "imported": true
+  },
+  {
+   "id": "imp6",
+   "date": "2026-09-10",
+   "week": 3,
+   "est": true,
+   "items": [
+    {
+     "ex": "dumbbell-squat",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "leg-curl",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 5.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 5.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 5.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "leg-extension",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 5.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 5.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 5.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "calf-raise",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "bicep-curl",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "bicep-curl-vertical",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "note": "",
+   "imported": true
+  },
+  {
+   "id": "imp7",
+   "date": "2026-09-15",
+   "week": 4,
+   "est": true,
+   "items": [
+    {
+     "ex": "dumbbell-squat",
+     "note": "30 lbs, 35 lbs",
+     "target": 12,
+     "sets": [
+      {
+       "w": 25.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 25.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 25.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "leg-curl",
+     "note": "15 kg last set",
+     "target": 12,
+     "sets": [
+      {
+       "w": 12.5,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 12.5,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 12.5,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "leg-extension",
+     "note": "20 kg, 25 kg",
+     "target": 12,
+     "sets": [
+      {
+       "w": 15.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "calf-raise",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "bicep-curl",
+     "note": "lumipat 10, struggling pa rin",
+     "target": 12,
+     "sets": [
+      {
+       "w": 15.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "bicep-curl-vertical",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "abs",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "abs",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 0,
+       "done": false
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 0,
+       "done": false
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 0,
+       "done": false
+      }
+     ]
+    }
+   ],
+   "note": "",
+   "imported": true
+  },
+  {
+   "id": "imp8",
+   "date": "2026-09-17",
+   "week": 4,
+   "est": true,
+   "items": [
+    {
+     "ex": "dumbbell-chest-press",
+     "note": "30 lbs first set, 50 lbs last set hahaha di pa keri",
+     "target": 12,
+     "sets": [
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "incline-dumbbell-chest-press",
+     "note": "1st rep lang 8",
+     "target": 12,
+     "sets": [
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "chest-fly",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "triceps-pushdown",
+     "note": "struggling last set naka 8 rep lang",
+     "target": 12,
+     "sets": [
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "overhead-dumbbell-triceps-extension",
+     "note": "struggling, 8 rep last set",
+     "target": 12,
+     "sets": [
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "triceps-pushdown-bar",
+     "note": "BALIK 10 OTAS nanghina aa dapat pala 1 lang daw",
+     "target": 12,
+     "sets": [
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "note": "",
+   "imported": true
+  },
+  {
+   "id": "imp9",
+   "date": "2026-09-22",
+   "week": 5,
+   "est": true,
+   "items": [
+    {
+     "ex": "lat-pulldown",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "seated-cable-row",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "triangle-seated-cable-row",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "shoulder-press",
+     "note": "12 rep first set",
+     "target": 12,
+     "sets": [
+      {
+       "w": 7.5,
+       "u": "kg",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 7.5,
+       "u": "kg",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 7.5,
+       "u": "kg",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "lateral-raise",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "reverse-fly",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "abs",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "abs",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "note": "",
+   "imported": true
+  },
+  {
+   "id": "imp10",
+   "date": "2026-09-24",
+   "week": 5,
+   "est": true,
+   "items": [
+    {
+     "ex": "dumbbell-squat",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 30.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "leg-curl",
+     "note": "8 rep last set",
+     "target": 12,
+     "sets": [
+      {
+       "w": 15.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "leg-extension",
+     "note": "17.5 2nd and 3rd set",
+     "target": 12,
+     "sets": [
+      {
+       "w": 15.0,
+       "u": "kg",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "u": "kg",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "u": "kg",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "calf-raise",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 45.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 45.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 45.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "bicep-curl",
+     "note": "6 rep last set",
+     "target": 12,
+     "sets": [
+      {
+       "w": 15.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "bicep-curl-vertical",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 15.0,
+       "u": "lbs",
+       "r": 4,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "u": "lbs",
+       "r": 4,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "u": "lbs",
+       "r": 4,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "abs",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "abs",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "note": "",
+   "imported": true
+  },
+  {
+   "id": "imp11",
+   "date": "2026-09-29",
+   "week": 6,
+   "est": true,
+   "items": [
+    {
+     "ex": "dumbbell-chest-press",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "incline-dumbbell-chest-press",
+     "note": "40lbs last set hahaha",
+     "target": 12,
+     "sets": [
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "chest-fly",
+     "note": "8 rep last set",
+     "target": 12,
+     "sets": [
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "triceps-pushdown",
+     "note": "balik 10",
+     "target": 12,
+     "sets": [
+      {
+       "w": 30.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "overhead-dumbbell-triceps-extension",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "note": "",
+   "imported": true
+  },
+  {
+   "id": "imp12",
+   "date": "2026-10-01",
+   "week": 6,
+   "est": true,
+   "items": [
+    {
+     "ex": "lat-pulldown",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 60.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 60.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 60.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "seated-cable-row",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 60.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 60.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 60.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "triangle-seated-cable-row",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "shoulder-press",
+     "note": "struggling last set",
+     "target": 12,
+     "sets": [
+      {
+       "w": 7.5,
+       "u": "kg",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 7.5,
+       "u": "kg",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 7.5,
+       "u": "kg",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "lateral-raise",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "reverse-fly",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "abs",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "abs",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "note": "",
+   "imported": true
+  },
+  {
+   "id": "imp13",
+   "date": "2026-10-03",
+   "week": 6,
+   "est": true,
+   "items": [
+    {
+     "ex": "dumbbell-squat",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 35.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 35.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 35.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "leg-curl",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 15.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "leg-extension",
+     "note": "10 rep 2nd set",
+     "target": 12,
+     "sets": [
+      {
+       "w": 15.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "calf-raise",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 45.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 45.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 45.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "bicep-curl",
+     "note": "struggling pa rin sa 15, 10 lbs 7 rep 2nd set",
+     "target": 12,
+     "sets": [
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "bicep-curl-vertical",
+     "note": "struggling",
+     "target": 12,
+     "sets": [
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "abs",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "abs",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "note": "",
+   "imported": true
+  },
+  {
+   "id": "imp14",
+   "date": "2026-10-06",
+   "week": 7,
+   "est": true,
+   "items": [
+    {
+     "ex": "dumbbell-chest-press",
+     "note": "8 rep last set",
+     "target": 12,
+     "sets": [
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "incline-dumbbell-chest-press",
+     "note": "6 rep 1st set, di kinaya",
+     "target": 12,
+     "sets": [
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 7,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 7,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 7,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "chest-fly",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "triceps-pushdown",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "overhead-dumbbell-triceps-extension",
+     "note": "9 rep last set",
+     "target": 12,
+     "sets": [
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "note": "",
+   "imported": true
+  },
+  {
+   "id": "imp15",
+   "date": "2026-10-08",
+   "week": 7,
+   "est": true,
+   "items": [
+    {
+     "ex": "lat-pulldown",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 60.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 60.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 60.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "seated-cable-row",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 60.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 60.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 60.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "triangle-seated-cable-row",
+     "note": "struggling",
+     "target": 12,
+     "sets": [
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "shoulder-press",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 7.5,
+       "u": "kg",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 7.5,
+       "u": "kg",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 7.5,
+       "u": "kg",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "lateral-raise",
+     "note": "9 rep last set nahiya ako HAHAH",
+     "target": 12,
+     "sets": [
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "reverse-fly",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "abs",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "abs",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "note": "",
+   "imported": true
+  },
+  {
+   "id": "imp16",
+   "date": "2026-10-13",
+   "week": 8,
+   "est": true,
+   "items": [
+    {
+     "ex": "dumbbell-squat",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "leg-curl",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 15.0,
+       "u": "kg",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "u": "kg",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "u": "kg",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "leg-extension",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 15.0,
+       "u": "kg",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "u": "kg",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "u": "kg",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "calf-raise",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 45.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 45.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 45.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "bicep-curl",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "bicep-curl-vertical",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "abs",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "abs",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "note": "",
+   "imported": true
+  },
+  {
+   "id": "imp17",
+   "date": "2026-10-15",
+   "week": 8,
+   "est": true,
+   "items": [
+    {
+     "ex": "dumbbell-chest-press",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "incline-dumbbell-chest-press",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "chest-fly",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "triceps-pushdown",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 30.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "overhead-dumbbell-triceps-extension",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 25.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 25.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 25.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "note": "",
+   "imported": true
+  },
+  {
+   "id": "imp18",
+   "date": "2026-10-17",
+   "week": 8,
+   "est": true,
+   "items": [
+    {
+     "ex": "lat-pulldown",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "seated-cable-row",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "triangle-seated-cable-row",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "shoulder-press",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 7.5,
+       "u": "kg",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 7.5,
+       "u": "kg",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 7.5,
+       "u": "kg",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "lateral-raise",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 20.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "reverse-fly",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "abs",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 15,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "abs",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "note": "",
+   "imported": true
+  },
+  {
+   "id": "imp19",
+   "date": "2026-10-18",
+   "week": 8,
+   "est": true,
+   "items": [
+    {
+     "ex": "dumbbell-squat",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "leg-curl",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 15.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "leg-extension",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 15.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "u": "kg",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "calf-raise",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 45.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 45.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 45.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "bicep-curl",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 12,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "bicep-curl-vertical",
+     "note": "",
+     "target": 12,
+     "sets": [
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "u": "lbs",
+       "r": 8,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "note": "",
+   "imported": true
+  }
+ ],
+ "cues": {
+  "dumbbell-squat": "Feet apart, not too slant, hold both hands end of dumbell",
+  "dumbbell-chest-press": "Raise straight arms, pull towards sides mej slant",
+  "shoulder-press": "1 grip away from edge both sides",
+  "lat-pulldown": "Hawak kurbahan",
+  "seated-cable-row": "Paa nakaapak incline, hila hanggang kaya",
+  "decline-crunch": "Sagad tuhod, taas ng paa nakadikit",
+  "vertical-knee-raise": "Pwesto elbows, wag swing paa"
+ },
+ "skippedRows": 22
+}
