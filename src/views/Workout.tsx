@@ -6,7 +6,7 @@ import { NumInput } from '../components/NumInput';
 import { Picker } from '../components/Picker';
 import { primeAudio } from '../components/RestTimer';
 import { Sheet } from '../components/Sheet';
-import { fmtDur, fmtW, hint, lastItem, prefill, step, summary, topSet } from '../lib';
+import { allDone, fmtDur, fmtW, hint, lastItem, nextSet, prefill, step, summary, topSet, toUnit } from '../lib';
 import { exercise, useApp } from '../store';
 import type { Item, Session } from '../types';
 
@@ -15,6 +15,8 @@ export function Workout({ go }: { go: (v: string) => void }) {
   const a = s.active;
   const [picker, setPicker] = useState(false);
   const [finish, setFinish] = useState(false);
+  // Exercise being worked on: the one already started, or the first.
+  const [cur, setCur] = useState(() => Math.max(0, a?.items.findIndex((i) => i.sets.some((x) => x.done) && !allDone(i)) ?? 0));
   const [info, setInfo] = useState<string | null>(null);
   const [, tick] = useState(0);
   useEffect(() => { const t = setInterval(() => tick((x) => x + 1), 30000); return () => clearInterval(t); }, []);
@@ -32,13 +34,24 @@ export function Workout({ go }: { go: (v: string) => void }) {
   if (!a) return null;
   const editing = !!a.end;
 
-  const onCheck = (idx: number, si: number, it: Item, prev?: Item) => {
+  const next = editing ? null : nextSet(a.items, cur);
+  const total = a.items.reduce((n, i) => n + i.sets.length, 0);
+  const ticked = a.items.reduce((n, i) => n + i.sets.filter((x) => x.done).length, 0);
+
+  const onCheck = (idx: number, si: number, prev?: Item) => {
+    const it = a.items[idx];
     const x = it.sets[si];
     if (x.done) { updateSet(idx, si, { done: false }); return; }
     primeAudio();
     const pre = prefill(it, si, prev);
-    updateSet(idx, si, { done: true, w: x.w ?? pre.w, r: x.r ?? pre.r });
-    if (!editing && s.settings.rest > 0) setRest({ endAt: Date.now() + s.settings.rest * 1000, total: s.settings.rest });
+    const sets = it.sets.map((y, k) => (k === si ? { ...y, done: true, w: y.w ?? pre.w, r: y.r ?? pre.r } : y));
+    updateItem(idx, (i) => ({ ...i, sets, open: false }));
+    setCur(idx);
+    if (editing) return;
+    if (s.settings.rest > 0) setRest({ endAt: Date.now() + s.settings.rest * 1000, total: s.settings.rest });
+    // The finished card folds away, so bring the next exercise into view.
+    const to = nextSet(a.items.map((i, k) => (k === idx ? { ...i, sets } : i)), idx);
+    if (to && to.idx !== idx) requestAnimationFrame(() => document.getElementById(`ex-${to.idx}`)?.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }));
   };
 
   return (
@@ -46,59 +59,17 @@ export function Workout({ go }: { go: (v: string) => void }) {
       <header className="w-head">
         <div>
           <input className="title-input" value={a.name ?? ''} onChange={(e) => patchActive({ name: e.target.value })} aria-label="Workout name" />
-          <small>{editing ? 'Editing saved workout' : `Started ${fmtDur(Date.now() - (a.start ?? Date.now()))} ago`}</small>
+          <small>{editing ? 'Editing saved workout' : `${fmtDur(Date.now() - (a.start ?? Date.now()))} · ${ticked} of ${total} sets done`}</small>
         </div>
         <button className="btn primary" onClick={() => setFinish(true)}>{editing ? 'Save' : 'Finish'}</button>
       </header>
 
       {a.items.length === 0 && <p className="empty">No exercises yet. Add one below.</p>}
 
-      {a.items.map((it, idx) => {
-        const e = exercise(it.ex, s);
-        const prevHit = lastItem(s, it.ex, a.id);
-        const prev = prevHit?.item;
-        const h = hint(prev);
-        const unit = it.sets[0]?.u ?? s.settings.unit;
-        return (
-          <section className="card ex" key={idx}>
-            <div className="ex-head">
-              <button className="ex-art" onClick={() => setInfo(it.ex)} aria-label={`How to do ${e.name}`}><Art ex={it.ex} size={56} /></button>
-              <div className="ex-title">
-                <h3>{e.name}</h3>
-                {prev ? <small>Last ({prevHit!.session.date.slice(5).replace('-', '/')}): {summary(prev)}</small> : <small>First time logging this</small>}
-              </div>
-              <ItemMenu idx={idx} last={idx === a.items.length - 1} it={it} />
-            </div>
-            {s.cues[it.ex] && <p className="cue">{s.cues[it.ex]}</p>}
-            {h && <p className="hint"><Icon n="up" s={16} /> {h}</p>}
-            {prev?.note && <p className="prev-note">Last note: {prev.note}</p>}
-
-            <div className="sets">
-              <div className="set-row head"><span>Set</span><span>Previous</span><span>{unit}</span><span>Reps</span><span /></div>
-              {it.sets.map((x, si) => {
-                const p = prev?.sets[si];
-                const pre = prefill(it, si, prev);
-                return (
-                  <div className={x.done ? 'set-row done' : 'set-row'} key={si}>
-                    <span className="set-n">{si + 1}</span>
-                    <span className="set-prev">{p ? `${fmtW(p.w, p.u)} × ${p.r}` : '—'}</span>
-                    <NumInput decimal label={`Set ${si + 1} weight`} placeholder={String(pre.w)} value={x.w} onValue={(w) => updateSet(idx, si, { w })} />
-                    <NumInput label={`Set ${si + 1} reps`} placeholder={String(pre.r)} value={x.r} onValue={(r) => updateSet(idx, si, { r })} />
-                    <button className="check" onClick={() => onCheck(idx, si, it, prev)} aria-label={x.done ? 'Mark set not done' : 'Mark set done'} aria-pressed={x.done}><Icon n="check" s={20} /></button>
-                  </div>
-                );
-              })}
-            </div>
-            <div className="ex-foot">
-              <button className="btn ghost sm" onClick={() => updateItem(idx, (i) => ({ ...i, sets: [...i.sets, { ...(i.sets.at(-1) ?? { w: null, r: null, u: unit }), done: false }] }))}><Icon n="plus" s={16} /> Set</button>
-              {it.sets.length > 1 && <button className="btn ghost sm" onClick={() => updateItem(idx, (i) => ({ ...i, sets: i.sets.slice(0, -1) }))}>− Set</button>}
-              <button className="btn ghost sm" onClick={() => updateItem(idx, (i) => ({ ...i, sets: i.sets.map((y) => ({ ...y, u: unit === 'kg' ? 'lbs' : 'kg', w: y.w })) }))} title="Switch unit">{unit === 'kg' ? 'kg → lbs' : 'lbs → kg'}</button>
-              <WeightStep it={it} idx={idx} prev={prev} />
-            </div>
-            <textarea className="note" rows={1} placeholder="Note (form, machine setting, how it felt…)" value={it.note} onChange={(ev) => updateItem(idx, (i) => ({ ...i, note: ev.target.value }))} />
-          </section>
-        );
-      })}
+      {a.items.map((it, idx) => (
+        <ExerciseCard key={`${it.ex}-${idx}`} it={it} idx={idx} last={idx === a.items.length - 1} sessionId={a.id} editing={editing}
+          next={next?.idx === idx ? next.si : null} onCheck={onCheck} onInfo={() => setInfo(it.ex)} />
+      ))}
 
       <button className="btn wide add" onClick={() => setPicker(true)}><Icon n="plus" /> Add exercise</button>
       <button className="btn ghost wide danger" onClick={() => { if (confirmDiscard(editing)) { discardWorkout(); go('home'); } }}>{editing ? 'Cancel edit (deletes this workout)' : 'Discard workout'}</button>
@@ -114,6 +85,89 @@ function confirmDiscard(editing: boolean) {
   try { return window.confirm(editing ? 'Delete this saved workout?' : 'Discard this workout? Logged sets will be lost.'); } catch { return true; }
 }
 
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function ExerciseCard({ it, idx, last, sessionId, editing, next, onCheck, onInfo }: {
+  it: Item; idx: number; last: boolean; sessionId: string; editing: boolean; next: number | null;
+  onCheck: (idx: number, si: number, prev?: Item) => void; onInfo: () => void;
+}) {
+  const s = useApp();
+  const [menu, setMenu] = useState(false);
+  const [note, setNote] = useState(false);
+  const e = exercise(it.ex, s);
+  const prevHit = lastItem(s, it.ex, sessionId);
+  const prev = prevHit?.item;
+  const unit = it.sets[0]?.u ?? s.settings.unit;
+  const finished = !editing && allDone(it);
+
+  if (finished && !it.open) {
+    return (
+      <button className="card ex-done" id={`ex-${idx}`} aria-expanded={false} onClick={() => updateItem(idx, (i) => ({ ...i, open: true }))}>
+        <span className="tick"><Icon n="check" s={18} /></span>
+        <span className="ex-title"><b>{e.name}</b><small>{summary(it)}</small></span>
+        <Icon n="down" s={20} />
+      </button>
+    );
+  }
+
+  return (
+    <section className={next !== null ? 'card ex current' : 'card ex'} id={`ex-${idx}`}>
+      <div className="ex-head">
+        <button className="ex-art" onClick={onInfo} aria-label={`How to do ${e.name}`}><Art ex={it.ex} size={56} /></button>
+        <div className="ex-title">
+          <h3>{e.name}</h3>
+          {prev ? <small>Last ({prevHit!.session.date.slice(5).replace('-', '/')}): {summary(prev)}</small> : <small>First time logging this</small>}
+        </div>
+        {finished && <button className="icon-btn" onClick={() => updateItem(idx, (i) => ({ ...i, open: false }))} aria-label="Collapse"><Icon n="up" /></button>}
+        <button className="icon-btn" onClick={() => setMenu(true)} aria-label="Exercise options"><Icon n="dots" /></button>
+      </div>
+      {s.cues[it.ex] && <p className="cue">{s.cues[it.ex]}</p>}
+      <Suggestion it={it} idx={idx} prev={prev} />
+      {prev?.note && <p className="prev-note">Last note: {prev.note}</p>}
+
+      <div className="sets">
+        <div className="set-row head"><span>Set</span><span>Previous</span><span>{unit}</span><span>Reps</span><span /></div>
+        {it.sets.map((x, si) => {
+          const p = prev?.sets[si];
+          const pre = prefill(it, si, prev);
+          return (
+            <div className={`set-row${x.done ? ' done' : ''}${next === si ? ' next' : ''}`} key={si}>
+              <span className="set-n">{si + 1}</span>
+              <span className="set-prev">{p ? `${fmtW(p.w, p.u)} × ${p.r}` : '—'}</span>
+              <NumInput decimal label={`Set ${si + 1} weight`} placeholder={String(pre.w)} value={x.w} onValue={(w) => updateSet(idx, si, { w })} />
+              <NumInput label={`Set ${si + 1} reps`} placeholder={String(pre.r)} value={x.r} onValue={(r) => updateSet(idx, si, { r })} />
+              <button className="check" onClick={() => onCheck(idx, si, prev)} aria-label={x.done ? 'Mark set not done' : 'Mark set done'} aria-pressed={x.done}><Icon n="check" s={20} /></button>
+            </div>
+          );
+        })}
+      </div>
+      <div className="ex-foot">
+        <button className="btn ghost sm" onClick={() => updateItem(idx, (i) => ({ ...i, sets: [...i.sets, { ...(i.sets.at(-1) ?? { w: null, r: null, u: unit }), done: false }] }))}><Icon n="plus" s={16} /> Set</button>
+        <WeightStep it={it} idx={idx} prev={prev} />
+      </div>
+      {(note || it.note) && <textarea className="note" rows={2} autoFocus={note} aria-label="Note" placeholder="Form, machine setting, how it felt…" value={it.note} onChange={(ev) => updateItem(idx, (i) => ({ ...i, note: ev.target.value }))} />}
+      {menu && <Options it={it} idx={idx} last={last} onNote={() => setNote(true)} onClose={() => setMenu(false)} />}
+    </section>
+  );
+}
+
+/** Progression hint. One tap puts the suggested weight on every set still to do. */
+function Suggestion({ it, idx, prev }: { it: Item; idx: number; prev?: Item }) {
+  const h = hint(prev);
+  if (!h) return null;
+  if (!h.w || !h.u) return <p className="hint"><Icon n="up" s={16} /> {h.text}</p>;
+  const u = it.sets[0]?.u ?? h.u;
+  const w = +toUnit(h.w, h.u, u).toFixed(1);
+  const todo = it.sets.filter((x) => !x.done);
+  if (!todo.length || todo.every((x) => x.w !== null && x.w >= w)) return null;
+  return (
+    <div className="suggest">
+      <p className="hint"><Icon n="up" s={16} /> {h.text}</p>
+      <button className="btn sm" onClick={() => updateItem(idx, (i) => ({ ...i, sets: i.sets.map((y) => (y.done ? y : { ...y, w })) }))}>Use {fmtW(w, u)}</button>
+    </div>
+  );
+}
+
 /** Nudges all not-yet-done sets by one plate step. */
 function WeightStep({ it, idx, prev }: { it: Item; idx: number; prev?: Item }) {
   const u = it.sets[0]?.u ?? 'lbs';
@@ -126,20 +180,35 @@ function WeightStep({ it, idx, prev }: { it: Item; idx: number; prev?: Item }) {
   );
 }
 
-function ItemMenu({ idx, last, it }: { idx: number; last: boolean; it: Item }) {
-  const [open, setOpen] = useState(false);
+const TARGETS = [6, 8, 10, 12, 15, 20];
+
+/** Everything about an exercise you need less often than ticking sets. */
+function Options({ it, idx, last, onNote, onClose }: { it: Item; idx: number; last: boolean; onNote: () => void; onClose: () => void }) {
+  const s = useApp();
+  const unit = it.sets[0]?.u ?? s.settings.unit;
+  const act = (fn: () => void) => () => { fn(); onClose(); };
   return (
-    <div className="menu-wrap">
-      <button className="icon-btn" onClick={() => setOpen(!open)} aria-label="Exercise options" aria-expanded={open}><Icon n="dots" /></button>
-      {open && (
-        <div className="menu" onMouseLeave={() => setOpen(false)}>
-          {idx > 0 && <button onClick={() => { moveItem(idx, -1); setOpen(false); }}><Icon n="up" s={18} /> Move up</button>}
-          {!last && <button onClick={() => { moveItem(idx, 1); setOpen(false); }}><Icon n="down" s={18} /> Move down</button>}
-          <button onClick={() => { updateItem(idx, (i) => ({ ...i, target: i.target === 12 ? 10 : i.target === 10 ? 8 : i.target === 8 ? 15 : 12 })); }}>Target reps: {it.target}</button>
-          <button className="danger" onClick={() => { removeItem(idx); setOpen(false); }}><Icon n="trash" s={18} /> Remove</button>
+    <Sheet title={exercise(it.ex, s).name} onClose={onClose}>
+      <div className="field">
+        <span>Weight unit</span>
+        <div className="seg">
+          {(['lbs', 'kg'] as const).map((u) => <button key={u} className={unit === u ? 'on' : ''} aria-pressed={unit === u} onClick={() => updateItem(idx, (i) => ({ ...i, sets: i.sets.map((y) => ({ ...y, u })) }))}>{u}</button>)}
         </div>
-      )}
-    </div>
+      </div>
+      <div className="field">
+        <span>Target reps</span>
+        <div className="seg">
+          {TARGETS.map((t) => <button key={t} className={it.target === t ? 'on' : ''} aria-pressed={it.target === t} onClick={() => updateItem(idx, (i) => ({ ...i, target: t }))}>{t}</button>)}
+        </div>
+      </div>
+      <div className="opt-list">
+        <button onClick={act(onNote)}><Icon n="edit" s={18} /> {it.note ? 'Edit note' : 'Add note'}</button>
+        {it.sets.length > 1 && <button onClick={act(() => updateItem(idx, (i) => ({ ...i, sets: i.sets.slice(0, -1) })))}><Icon n="minus" s={18} /> Remove last set</button>}
+        {idx > 0 && <button onClick={act(() => moveItem(idx, -1))}><Icon n="up" s={18} /> Move up</button>}
+        {!last && <button onClick={act(() => moveItem(idx, 1))}><Icon n="down" s={18} /> Move down</button>}
+        <button className="danger" onClick={act(() => removeItem(idx))}><Icon n="trash" s={18} /> Remove exercise</button>
+      </div>
+    </Sheet>
   );
 }
 

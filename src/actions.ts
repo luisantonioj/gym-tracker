@@ -37,7 +37,7 @@ export function finishWorkout(extra: Partial<Session>) {
   setState((s) => {
     if (!s.active) return s;
     const items = s.active.items
-      .map((i) => ({ ...i, sets: i.sets.filter((x) => x.done) }))
+      .map(({ open: _, ...i }) => ({ ...i, sets: i.sets.filter((x) => x.done) }))
       .filter((i) => i.sets.length || i.note);
     const done: Session = { ...s.active, ...extra, items, end: s.active.end ?? Date.now() };
     return { ...s, active: null, rest: null, sessions: items.length ? [...s.sessions, done] : s.sessions };

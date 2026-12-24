@@ -72,6 +72,18 @@ export function prefill(it: Item, si: number, prev?: Item): { w: number; r: numb
   return { w: pick('w', 0), r: pick('r', it.target) };
 }
 
+export const allDone = (i: Item) => i.sets.length > 0 && i.sets.every((x) => x.done);
+
+/** The set to do next: stay on the current exercise, then move down the list, then wrap to anything skipped. */
+export function nextSet(items: Item[], cur: number): { idx: number; si: number } | null {
+  const order = [...items.keys()];
+  for (const idx of [...order.slice(cur), ...order.slice(0, cur)]) {
+    const si = items[idx].sets.findIndex((x) => !x.done);
+    if (si >= 0) return { idx, si };
+  }
+  return null;
+}
+
 export const repsLine = (i: Item) => doneSets(i).map((x) => x.r ?? 0).join(' · ');
 export function summary(i: Item) {
   const t = topSet(i);
@@ -81,14 +93,14 @@ export function summary(i: Item) {
 }
 
 /** Simple double-progression hint: hit target reps on every set → go up one step. */
-export function hint(prev: Item | undefined): string | null {
+export function hint(prev: Item | undefined): { text: string; w?: number; u?: Unit } | null {
   if (!prev) return null;
   const d = doneSets(prev);
   if (d.length < 2) return null;
   const t = topSet(prev)!;
   const allHit = d.every((x) => (x.r ?? 0) >= prev.target && x.w === t.w);
-  if (allHit && t.w) return `You hit ${prev.target} reps on every set. Try ${fmtW(t.w + step(t.u), t.u)} today.`;
-  if (allHit && !t.w) return `All sets at ${prev.target}+ reps. Add reps or slow the tempo.`;
+  if (allHit && t.w) return { text: `You hit ${prev.target} reps on every set.`, w: t.w + step(t.u), u: t.u };
+  if (allHit && !t.w) return { text: `All sets at ${prev.target}+ reps. Add reps or slow the tempo.` };
   return null;
 }
 
