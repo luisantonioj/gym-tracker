@@ -1,6 +1,6 @@
 export type Unit = 'kg' | 'lbs';
-export type SetEntry = { w: number | null; u: Unit; r: number | null; done: boolean };
-export type Item = { ex: string; note: string; target: number; sets: SetEntry[] };
+export type SetEntry = { w: number | null; u: Unit; r: number | null; done: boolean; warm?: boolean /* warm-up: kept out of stats and hints */ };
+export type Item = { ex: string; note: string; target: number; sets: SetEntry[]; open?: boolean /* finished, but kept expanded */ };
 export type Session = {
   id: string;
   date: string; // YYYY-MM-DD, local
@@ -34,6 +34,8 @@ export type State = {
   sessions: Session[];
   creatine: Record<string, boolean>;
   cues: Record<string, string>;
+  rests: Record<string, number>; // rest in seconds per exercise, where it differs from settings.rest
   custom: Exercise[];
   active: Session | null;
+  rest: { endAt: number; total: number } | null; // running rest timer
 };

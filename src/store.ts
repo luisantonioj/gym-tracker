@@ -41,8 +41,10 @@ function initial(): State {
     sessions,
     creatine: {},
     cues: { ...(seed.cues as Record<string, string>) },
+    rests: {},
     custom: [],
     active: null,
+    rest: null,
   };
 }
 

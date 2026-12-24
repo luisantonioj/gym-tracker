@@ -48,7 +48,7 @@ export function History({ go }: { go: (v: string) => void }) {
             {sel.items.map((i, k) => (
               <li key={k}>
                 <b>{exercise(i.ex, s).name}</b>
-                <span>{summary(i) || 'No sets'}</span>
+                <span>{summary(i) || (i.sets.length ? 'Warm-up only' : 'No sets')}</span>
                 {i.note && <small>{i.note}</small>}
               </li>
             ))}

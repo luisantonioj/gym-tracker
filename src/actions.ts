@@ -9,7 +9,9 @@ export function newItem(s: State, ex: string, sets = 3, reps = 12): Item {
   const prev = lastItem(s, ex)?.item;
   const unit = prev?.sets.find((x) => x.done)?.u ?? s.settings.unit;
   const n = prev ? Math.max(sets, 1) : sets;
-  const out: SetEntry[] = Array.from({ length: n }, () => ({ w: null, u: unit, r: null, done: false }));
+  const blank = (warm?: true): SetEntry => ({ w: null, u: unit, r: null, done: false, ...(warm && { warm }) });
+  const warmups = prev?.sets.filter((x) => x.done && x.warm).length ?? 0;
+  const out = [...Array.from({ length: warmups }, () => blank(true)), ...Array.from({ length: n }, () => blank())];
   return { ex, note: '', target: prev?.target ?? reps, sets: out };
 }
 
@@ -37,19 +39,30 @@ export function finishWorkout(extra: Partial<Session>) {
   setState((s) => {
     if (!s.active) return s;
     const items = s.active.items
-      .map((i) => ({ ...i, sets: i.sets.filter((x) => x.done) }))
+      .map(({ open: _, ...i }) => ({ ...i, sets: i.sets.filter((x) => x.done) }))
       .filter((i) => i.sets.length || i.note);
     const done: Session = { ...s.active, ...extra, items, end: s.active.end ?? Date.now() };
-    return { ...s, active: null, sessions: items.length ? [...s.sessions, done] : s.sessions };
+    return { ...s, active: null, rest: null, sessions: items.length ? [...s.sessions, done] : s.sessions };
   });
 }
-export const discardWorkout = () => setState((s) => ({ ...s, active: null }));
+export const discardWorkout = () => setState((s) => ({ ...s, active: null, rest: null }));
+export const setRest = (rest: State['rest']) => setState((s) => ({ ...s, rest }));
 
 export const patchActive = (p: Partial<Session>) => mapActive((a) => ({ ...a, ...p }));
 export const updateItem = (idx: number, fn: (i: Item) => Item) =>
   mapActive((a) => ({ ...a, items: a.items.map((it, k) => (k === idx ? fn(it) : it)) }));
 export const updateSet = (idx: number, si: number, p: Partial<SetEntry>) =>
   updateItem(idx, (it) => ({ ...it, sets: it.sets.map((x, k) => (k === si ? { ...x, ...p } : x)) }));
+export const toggleWarm = (idx: number, si: number) =>
+  updateItem(idx, (it) => ({ ...it, sets: it.sets.map((x, k) => (k === si ? { ...x, warm: !x.warm } : x)) }));
+/** Adds a warm-up after the ones already at the top. */
+export const addWarmup = (idx: number) =>
+  updateItem(idx, (it) => {
+    const at = it.sets.findIndex((x) => !x.warm);
+    const k = at < 0 ? it.sets.length : at;
+    const x: SetEntry = { w: null, r: null, u: it.sets[0]?.u ?? getState().settings.unit, done: false, warm: true };
+    return { ...it, sets: [...it.sets.slice(0, k), x, ...it.sets.slice(k)] };
+  });
 export const addExercise = (ex: string) => mapActive((a) => ({ ...a, items: [...a.items, newItem(getState(), ex)] }));
 export const removeItem = (idx: number) => mapActive((a) => ({ ...a, items: a.items.filter((_, k) => k !== idx) }));
 export const moveItem = (idx: number, d: -1 | 1) =>
@@ -67,6 +80,12 @@ export const toggleCreatine = (day = dayKey()) =>
     const c = { ...s.creatine };
     if (c[day]) delete c[day]; else c[day] = true;
     return { ...s, creatine: c };
+  });
+export const setRestFor = (ex: string, sec: number) =>
+  setState((s) => {
+    const rests = { ...s.rests };
+    if (sec === s.settings.rest) delete rests[ex]; else rests[ex] = sec;
+    return { ...s, rests };
   });
 export const setCue = (ex: string, text: string) =>
   setState((s) => {
