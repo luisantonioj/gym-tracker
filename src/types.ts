@@ -1,5 +1,5 @@
 export type Unit = 'kg' | 'lbs';
-export type SetEntry = { w: number | null; u: Unit; r: number | null; done: boolean };
+export type SetEntry = { w: number | null; u: Unit; r: number | null; done: boolean; warm?: boolean /* warm-up: kept out of stats and hints */ };
 export type Item = { ex: string; note: string; target: number; sets: SetEntry[]; open?: boolean /* finished, but kept expanded */ };
 export type Session = {
   id: string;

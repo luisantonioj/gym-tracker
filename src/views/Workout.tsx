@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
-import { addExercise, discardWorkout, finishWorkout, moveItem, patchActive, removeItem, setCue, setRest, setRestFor, updateItem, updateSet } from '../actions';
+import { addExercise, addWarmup, discardWorkout, finishWorkout, moveItem, patchActive, removeItem, setCue, setRest, setRestFor, toggleWarm, updateItem, updateSet } from '../actions';
 import { Art } from '../components/Art';
 import { Icon } from '../components/Icon';
 import { NumInput } from '../components/NumInput';
 import { Picker } from '../components/Picker';
 import { primeAudio } from '../components/RestTimer';
 import { Sheet } from '../components/Sheet';
-import { allDone, fmtDur, fmtRest, fmtW, hint, lastItem, nextSet, prefill, restFor, step, summary, topSet, toUnit } from '../lib';
+import { allDone, fmtDur, fmtRest, fmtW, hint, lastItem, nextSet, ordinal, prefill, restFor, sameKind, step, summary, topSet, toUnit } from '../lib';
 import { exercise, useApp } from '../store';
 import type { Item, Session } from '../types';
 
@@ -105,7 +105,7 @@ function ExerciseCard({ it, idx, last, sessionId, editing, next, onCheck, onInfo
     return (
       <button className="card ex-done" id={`ex-${idx}`} aria-expanded={false} onClick={() => updateItem(idx, (i) => ({ ...i, open: true }))}>
         <span className="tick"><Icon n="check" s={18} /></span>
-        <span className="ex-title"><b>{e.name}</b><small>{summary(it)}</small></span>
+        <span className="ex-title"><b>{e.name}</b><small>{summary(it) || 'Warm-up only'}</small></span>
         <Icon n="down" s={20} />
       </button>
     );
@@ -129,11 +129,12 @@ function ExerciseCard({ it, idx, last, sessionId, editing, next, onCheck, onInfo
       <div className="sets">
         <div className="set-row head"><span>Set</span><span>Previous</span><span>{unit}</span><span>Reps</span><span /></div>
         {it.sets.map((x, si) => {
-          const p = prev?.sets[si];
+          const n = ordinal(it, si);
+          const p = sameKind(x, prev)[n];
           const pre = prefill(it, si, prev);
           return (
             <div className={`set-row${x.done ? ' done' : ''}${next === si ? ' next' : ''}`} key={si}>
-              <span className="set-n">{si + 1}</span>
+              <button className={x.warm ? 'set-n warm' : 'set-n'} onClick={() => toggleWarm(idx, si)} aria-label={x.warm ? 'Warm-up set. Change to working set' : `Set ${n + 1}. Change to warm-up`}>{x.warm ? 'W' : n + 1}</button>
               <span className="set-prev">{p ? `${fmtW(p.w, p.u)} × ${p.r}` : '—'}</span>
               <NumInput decimal label={`Set ${si + 1} weight`} placeholder={String(pre.w)} value={x.w} onValue={(w) => updateSet(idx, si, { w })} />
               <NumInput label={`Set ${si + 1} reps`} placeholder={String(pre.r)} value={x.r} onValue={(r) => updateSet(idx, si, { r })} />
@@ -143,7 +144,7 @@ function ExerciseCard({ it, idx, last, sessionId, editing, next, onCheck, onInfo
         })}
       </div>
       <div className="ex-foot">
-        <button className="btn ghost sm" onClick={() => updateItem(idx, (i) => ({ ...i, sets: [...i.sets, { ...(i.sets.at(-1) ?? { w: null, r: null, u: unit }), done: false }] }))}><Icon n="plus" s={16} /> Set</button>
+        <button className="btn ghost sm" onClick={() => updateItem(idx, (i) => ({ ...i, sets: [...i.sets, { ...(i.sets.at(-1) ?? { w: null, r: null, u: unit }), done: false, warm: false }] }))}><Icon n="plus" s={16} /> Set</button>
         <WeightStep it={it} idx={idx} prev={prev} />
       </div>
       {(note || it.note) && <textarea className="note" rows={2} autoFocus={note} aria-label="Note" placeholder="Form, machine setting, how it felt…" value={it.note} onChange={(ev) => updateItem(idx, (i) => ({ ...i, note: ev.target.value }))} />}
@@ -159,20 +160,20 @@ function Suggestion({ it, idx, prev }: { it: Item; idx: number; prev?: Item }) {
   if (!h.w || !h.u) return <p className="hint"><Icon n="up" s={16} /> {h.text}</p>;
   const u = it.sets[0]?.u ?? h.u;
   const w = +toUnit(h.w, h.u, u).toFixed(1);
-  const todo = it.sets.filter((x) => !x.done);
+  const todo = it.sets.filter((x) => !x.done && !x.warm);
   if (!todo.length || todo.every((x) => x.w !== null && x.w >= w)) return null;
   return (
     <div className="suggest">
       <p className="hint"><Icon n="up" s={16} /> {h.text}</p>
-      <button className="btn sm" onClick={() => updateItem(idx, (i) => ({ ...i, sets: i.sets.map((y) => (y.done ? y : { ...y, w })) }))}>Use {fmtW(w, u)}</button>
+      <button className="btn sm" onClick={() => updateItem(idx, (i) => ({ ...i, sets: i.sets.map((y) => (y.done || y.warm ? y : { ...y, w })) }))}>Use {fmtW(w, u)}</button>
     </div>
   );
 }
 
-/** Nudges all not-yet-done sets by one plate step. */
+/** Nudges all not-yet-done working sets by one plate step. */
 function WeightStep({ it, idx, prev }: { it: Item; idx: number; prev?: Item }) {
   const u = it.sets[0]?.u ?? 'lbs';
-  const bump = (d: number) => updateItem(idx, (i) => ({ ...i, sets: i.sets.map((y, k) => (y.done ? y : { ...y, w: Math.max(0, (y.w ?? prefill(i, k, prev).w) + d) })) }));
+  const bump = (d: number) => updateItem(idx, (i) => ({ ...i, sets: i.sets.map((y, k) => (y.done || y.warm ? y : { ...y, w: Math.max(0, (y.w ?? prefill(i, k, prev).w) + d) })) }));
   return (
     <span className="stepper">
       <button className="btn ghost sm" onClick={() => bump(-step(u))} aria-label="Lower weight">−{step(u)}</button>
@@ -212,6 +213,7 @@ function Options({ it, idx, last, onNote, onClose }: { it: Item; idx: number; la
       </div>
       <div className="opt-list">
         <button onClick={act(onNote)}><Icon n="edit" s={18} /> {it.note ? 'Edit note' : 'Add note'}</button>
+        <button onClick={act(() => addWarmup(idx))}><Icon n="plus" s={18} /> Add warm-up set</button>
         {it.sets.length > 1 && <button onClick={act(() => updateItem(idx, (i) => ({ ...i, sets: i.sets.slice(0, -1) })))}><Icon n="minus" s={18} /> Remove last set</button>}
         {idx > 0 && <button onClick={act(() => moveItem(idx, -1))}><Icon n="up" s={18} /> Move up</button>}
         {!last && <button onClick={act(() => moveItem(idx, 1))}><Icon n="down" s={18} /> Move down</button>}

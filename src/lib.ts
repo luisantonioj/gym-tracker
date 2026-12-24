@@ -35,13 +35,18 @@ export const sortedSessions = (s: State) => [...s.sessions].sort((a, b) => (a.da
 export function lastItem(s: State, ex: string, excludeId?: string): { item: Item; session: Session } | null {
   for (const sess of sortedSessions(s)) {
     if (sess.id === excludeId) continue;
-    const item = sess.items.find((i) => i.ex === ex && i.sets.some((x) => x.done));
+    const item = sess.items.find((i) => i.ex === ex && doneSets(i).length > 0);
     if (item) return { item, session: sess };
   }
   return null;
 }
 
-export const doneSets = (i: Item) => i.sets.filter((x) => x.done);
+/** Working sets you ticked. Warm-ups never count towards volume, bests or hints. */
+export const doneSets = (i: Item) => i.sets.filter((x) => x.done && !x.warm);
+/** Position of a set among the warm-ups or among the working sets, whichever it is. */
+export const ordinal = (i: Item, si: number) => i.sets.slice(0, si).filter((x) => !x.warm === !i.sets[si].warm).length;
+/** The ticked sets of the same kind (warm-up or working) from last time. */
+export const sameKind = (x: SetEntry, prev?: Item) => prev?.sets.filter((y) => y.done && !y.warm === !x.warm) ?? [];
 export const topSet = (i: Item): SetEntry | null =>
   doneSets(i).reduce<SetEntry | null>((best, x) => {
     if (!best) return x;
@@ -54,22 +59,26 @@ export const topSet = (i: Item): SetEntry | null =>
  * unless you already changed the weight or reps on an earlier set today, which then carries down.
  */
 export function prefill(it: Item, si: number, prev?: Item): { w: number; r: number } {
-  const unit = it.sets[si].u;
-  const old = prev ? doneSets(prev) : [];
+  const x = it.sets[si];
+  const unit = x.u;
+  const old = sameKind(x, prev);
   const last = (k: number) => {
-    const p = old[Math.min(k, old.length - 1)];
+    const p = old[Math.min(ordinal(it, k), old.length - 1)];
     return p && { w: +toUnit(p.w ?? 0, p.u, unit).toFixed(1), r: p.r ?? it.target };
   };
   const pick = (f: 'w' | 'r', fallback: number) => {
     for (let k = si - 1; k >= 0; k--) {
       const v = it.sets[k][f];
-      if (v === null) continue;
+      if (v === null || !it.sets[k].warm !== !x.warm) continue;
       if (v !== last(k)?.[f]) return v;
       break;
     }
     return last(si)?.[f] ?? fallback;
   };
-  return { w: pick('w', 0), r: pick('r', it.target) };
+  // A first warm-up starts at half the working weight.
+  const work = x.warm ? it.sets.findIndex((y) => !y.warm) : -1;
+  const half = work < 0 ? 0 : Math.round((it.sets[work].w ?? prefill(it, work, prev).w) / 2 / step(unit)) * step(unit);
+  return { w: pick('w', half), r: pick('r', it.target) };
 }
 
 export const restFor = (s: State, ex: string) => s.rests[ex] ?? s.settings.rest;

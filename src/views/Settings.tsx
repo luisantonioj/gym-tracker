@@ -16,9 +16,9 @@ export function Settings({ go }: { go: (v: string) => void }) {
   };
   const csv = () => {
     const q = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-    const rows = [['Date', 'Workout', 'Exercise', 'Set', 'Weight', 'Unit', 'Reps', 'Note'].join(',')];
+    const rows = [['Date', 'Workout', 'Exercise', 'Set', 'Weight', 'Unit', 'Reps', 'Note', 'Type'].join(',')];
     sortedSessions(s).reverse().forEach((x) => x.items.forEach((i) => i.sets.forEach((y, k) =>
-      rows.push([x.date, x.name, exercise(i.ex, s).name, k + 1, y.w ?? 0, y.u, y.r ?? '', k === 0 ? i.note : ''].map(q).join(',')))));
+      rows.push([x.date, x.name, exercise(i.ex, s).name, k + 1, y.w ?? 0, y.u, y.r ?? '', k === 0 ? i.note : '', y.warm ? 'Warm-up' : 'Working'].map(q).join(',')))));
     download(`gym-log-${dayKey()}.csv`, rows.join('\n'), 'text/csv');
   };
   const restore = async (f: File) => {
