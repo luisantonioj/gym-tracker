@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
-import { addExercise, discardWorkout, finishWorkout, moveItem, patchActive, removeItem, setCue, setRest, updateItem, updateSet } from '../actions';
+import { addExercise, discardWorkout, finishWorkout, moveItem, patchActive, removeItem, setCue, setRest, setRestFor, updateItem, updateSet } from '../actions';
 import { Art } from '../components/Art';
 import { Icon } from '../components/Icon';
 import { NumInput } from '../components/NumInput';
 import { Picker } from '../components/Picker';
 import { primeAudio } from '../components/RestTimer';
 import { Sheet } from '../components/Sheet';
-import { allDone, fmtDur, fmtW, hint, lastItem, nextSet, prefill, step, summary, topSet, toUnit } from '../lib';
+import { allDone, fmtDur, fmtRest, fmtW, hint, lastItem, nextSet, prefill, restFor, step, summary, topSet, toUnit } from '../lib';
 import { exercise, useApp } from '../store';
 import type { Item, Session } from '../types';
 
@@ -48,7 +48,8 @@ export function Workout({ go }: { go: (v: string) => void }) {
     updateItem(idx, (i) => ({ ...i, sets, open: false }));
     setCur(idx);
     if (editing) return;
-    if (s.settings.rest > 0) setRest({ endAt: Date.now() + s.settings.rest * 1000, total: s.settings.rest });
+    const rest = restFor(s, it.ex);
+    setRest(rest > 0 ? { endAt: Date.now() + rest * 1000, total: rest } : null);
     // The finished card folds away, so bring the next exercise into view.
     const to = nextSet(a.items.map((i, k) => (k === idx ? { ...i, sets } : i)), idx);
     if (to && to.idx !== idx) requestAnimationFrame(() => document.getElementById(`ex-${to.idx}`)?.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }));
@@ -181,11 +182,13 @@ function WeightStep({ it, idx, prev }: { it: Item; idx: number; prev?: Item }) {
 }
 
 const TARGETS = [6, 8, 10, 12, 15, 20];
+const RESTS = [0, 30, 60, 90, 120, 180];
 
 /** Everything about an exercise you need less often than ticking sets. */
 function Options({ it, idx, last, onNote, onClose }: { it: Item; idx: number; last: boolean; onNote: () => void; onClose: () => void }) {
   const s = useApp();
   const unit = it.sets[0]?.u ?? s.settings.unit;
+  const rest = restFor(s, it.ex);
   const act = (fn: () => void) => () => { fn(); onClose(); };
   return (
     <Sheet title={exercise(it.ex, s).name} onClose={onClose}>
@@ -199,6 +202,12 @@ function Options({ it, idx, last, onNote, onClose }: { it: Item; idx: number; la
         <span>Target reps</span>
         <div className="seg">
           {TARGETS.map((t) => <button key={t} className={it.target === t ? 'on' : ''} aria-pressed={it.target === t} onClick={() => updateItem(idx, (i) => ({ ...i, target: t }))}>{t}</button>)}
+        </div>
+      </div>
+      <div className="field">
+        <span>Rest after each set</span>
+        <div className="seg">
+          {[...new Set([...RESTS, s.settings.rest, rest])].sort((x, y) => x - y).map((r) => <button key={r} className={rest === r ? 'on' : ''} aria-pressed={rest === r} onClick={() => setRestFor(it.ex, r)}>{fmtRest(r)}</button>)}
         </div>
       </div>
       <div className="opt-list">

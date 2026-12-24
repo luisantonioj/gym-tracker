@@ -44,7 +44,7 @@ export function Settings({ go }: { go: (v: string) => void }) {
         </div>
         <label className="field"><span>Gym days per week goal</span>
           <input type="number" inputMode="numeric" min={1} max={7} value={s.settings.weeklyGoal} onChange={(e) => set({ weeklyGoal: Math.min(7, Math.max(1, +e.target.value || 1)) })} /></label>
-        <label className="field"><span>Rest timer after each set (seconds, 0 = off)</span>
+        <label className="field"><span>Default rest after each set (seconds, 0 = off)</span>
           <input type="number" inputMode="numeric" min={0} step={15} value={s.settings.rest} onChange={(e) => set({ rest: Math.max(0, +e.target.value || 0) })} /></label>
         <label className="field"><span>Creatine dose (g)</span>
           <input type="number" inputMode="decimal" min={0} value={s.settings.dose} onChange={(e) => set({ dose: Math.max(0, +e.target.value || 0) })} /></label>

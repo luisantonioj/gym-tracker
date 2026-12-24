@@ -69,6 +69,12 @@ export const toggleCreatine = (day = dayKey()) =>
     if (c[day]) delete c[day]; else c[day] = true;
     return { ...s, creatine: c };
   });
+export const setRestFor = (ex: string, sec: number) =>
+  setState((s) => {
+    const rests = { ...s.rests };
+    if (sec === s.settings.rest) delete rests[ex]; else rests[ex] = sec;
+    return { ...s, rests };
+  });
 export const setCue = (ex: string, text: string) =>
   setState((s) => {
     const cues = { ...s.cues };

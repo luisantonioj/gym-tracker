@@ -6,8 +6,9 @@ A simple, offline-first gym tracker for your phone. Built with Vite, React, Type
 
 - **One-tap start**: Home suggests the routine you did longest ago (Push, Pull & shoulders, Legs & biceps). You can also start an empty workout.
 - **Fast logging**: every set is pre-filled with last time's weight and reps. Tap ✓ to log it, or type over it first.
-- **Rest timer** starts on its own after each set, with a beep and a vibration when it ends.
-- **Progression hint**: when you hit your target reps on every set, it suggests the next weight (+5 lbs / +2.5 kg).
+- **Rest timer** starts on its own after each set and stays visible on every tab, with a beep and a vibration when it ends. Set a different rest for any exercise from its ⋯ menu.
+- **Progression hint**: when you hit your target reps on every set, it suggests the next weight (+5 lbs / +2.5 kg). One tap applies it.
+- **Less scrolling**: finished exercises fold away and the next set is highlighted. Tap a folded exercise to open it again.
 - **Form cues and notes** for each exercise, plus animated illustrations of 300+ exercises.
 - **History** you can edit or delete, **Progress** charts per exercise, and gym days per week against your goal.
 - **Creatine check-in** with a daily streak.

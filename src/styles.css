@@ -124,7 +124,7 @@ main { max-width: 760px; margin: 0 auto; padding: 0 16px calc(var(--nav-h) + 96p
 .ex-foot { display: flex; flex-wrap: wrap; gap: 6px; }
 .stepper { display: inline-flex; gap: 6px; margin-left: auto; }
 .note { width: 100%; border-radius: 10px; border: 1px solid var(--line); background: transparent; padding: 10px; resize: vertical; font-size: 16px; }
-.ex, .ex-done { scroll-margin-top: calc(76px + env(safe-area-inset-top)); }
+.ex, .ex-done { scroll-margin-top: calc(92px + env(safe-area-inset-top)); }
 .ex.current { border-color: var(--muted); }
 .set-row.next .check { background: var(--panel); color: var(--acc-text); border: 2px solid var(--acc-text); }
 .set-row.next .set-n { color: var(--acc-text); }

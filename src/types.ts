@@ -34,6 +34,7 @@ export type State = {
   sessions: Session[];
   creatine: Record<string, boolean>;
   cues: Record<string, string>;
+  rests: Record<string, number>; // rest in seconds per exercise, where it differs from settings.rest
   custom: Exercise[];
   active: Session | null;
   rest: { endAt: number; total: number } | null; // running rest timer

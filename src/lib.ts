@@ -72,6 +72,9 @@ export function prefill(it: Item, si: number, prev?: Item): { w: number; r: numb
   return { w: pick('w', 0), r: pick('r', it.target) };
 }
 
+export const restFor = (s: State, ex: string) => s.rests[ex] ?? s.settings.rest;
+export const fmtRest = (sec: number) => (sec ? `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}` : 'Off');
+
 export const allDone = (i: Item) => i.sets.length > 0 && i.sets.every((x) => x.done);
 
 /** The set to do next: stay on the current exercise, then move down the list, then wrap to anything skipped. */
