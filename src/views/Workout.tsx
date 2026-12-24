@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { addExercise, discardWorkout, finishWorkout, moveItem, patchActive, removeItem, setCue, updateItem, updateSet } from '../actions';
 import { Art } from '../components/Art';
 import { Icon } from '../components/Icon';
+import { NumInput } from '../components/NumInput';
 import { Picker } from '../components/Picker';
 import { primeAudio, RestTimer } from '../components/RestTimer';
 import { Sheet } from '../components/Sheet';
@@ -86,10 +87,8 @@ export function Workout({ go }: { go: (v: string) => void }) {
                   <div className={x.done ? 'set-row done' : 'set-row'} key={si}>
                     <span className="set-n">{si + 1}</span>
                     <span className="set-prev">{p ? `${fmtW(p.w, p.u)} × ${p.r}` : '—'}</span>
-                    <input inputMode="decimal" aria-label={`Set ${si + 1} weight`} placeholder={p ? String(+toUnit(p.w ?? 0, p.u, x.u).toFixed(1)) : '0'}
-                      value={x.w ?? ''} onChange={(ev) => updateSet(idx, si, { w: ev.target.value === '' ? null : Number(ev.target.value.replace(',', '.')) || 0 })} />
-                    <input inputMode="numeric" aria-label={`Set ${si + 1} reps`} placeholder={String(p?.r ?? it.target)}
-                      value={x.r ?? ''} onChange={(ev) => updateSet(idx, si, { r: ev.target.value === '' ? null : parseInt(ev.target.value) || 0 })} />
+                    <NumInput decimal label={`Set ${si + 1} weight`} placeholder={p ? String(+toUnit(p.w ?? 0, p.u, x.u).toFixed(1)) : '0'} value={x.w} onValue={(w) => updateSet(idx, si, { w })} />
+                    <NumInput label={`Set ${si + 1} reps`} placeholder={String(p?.r ?? it.target)} value={x.r} onValue={(r) => updateSet(idx, si, { r })} />
                     <button className="check" onClick={() => onCheck(idx, si, it, prev)} aria-label={x.done ? 'Mark set not done' : 'Mark set done'} aria-pressed={x.done}><Icon n="check" s={20} /></button>
                   </div>
                 );
