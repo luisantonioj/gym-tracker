@@ -33,13 +33,15 @@ main { max-width: 760px; margin: 0 auto; padding: 0 16px calc(var(--nav-h) + 96p
 /* Navigation: bottom bar on phones, sidebar on wide screens */
 .tabs { position: fixed; z-index: 20; inset: auto 0 0 0; display: flex; background: color-mix(in srgb, var(--panel) 94%, transparent); backdrop-filter: blur(12px); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
 .brand { display: none; }
-.tab { flex: 1; height: var(--nav-h); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--muted); font-size: 12px; }
+.tab { position: relative; flex: 1; height: var(--nav-h); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--muted); font-size: 12px; }
 .tab.on { color: var(--acc-text); }
+.live { position: absolute; top: 10px; left: calc(50% + 12px); width: 8px; height: 8px; border-radius: 99px; background: var(--acc-text); }
 @media (min-width: 900px) {
   .tabs { inset: 0 auto 0 0; width: 220px; flex-direction: column; border-top: 0; border-right: 1px solid var(--line); padding: 24px 12px; gap: 4px; }
   .brand { display: block; font-weight: 800; font-size: 20px; padding: 0 12px 16px; }
   .tab { flex: none; height: 48px; flex-direction: row; justify-content: flex-start; gap: 12px; padding: 0 12px; border-radius: 12px; font-size: 15px; }
   .tab.on { background: var(--panel2); }
+  .live { position: static; margin-left: auto; }
   main { margin-left: max(236px, calc(50vw - 380px + 110px)); padding-bottom: 120px; }
   .home .top h1 { visibility: hidden; }
 }
@@ -98,6 +100,11 @@ main { max-width: 760px; margin: 0 auto; padding: 0 16px calc(var(--nav-h) + 96p
 .art-empty { color: #fff; font-weight: 800; font-size: 20px; }
 
 /* Workout */
+.start { flex-direction: row; align-items: center; gap: 14px; }
+.start b { font-size: 18px; }
+.go { width: 48px; height: 48px; border-radius: 99px; background: var(--panel2); display: grid; place-items: center; flex: none; }
+.go.first { background: var(--acc); color: var(--acc-ink); }
+.go svg { fill: currentColor; }
 .w-head { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--bg); padding: max(8px, env(safe-area-inset-top)) 0 8px; margin-top: -16px; }
 .w-head small { color: var(--muted); }
 .title-input { background: transparent; border: 0; font-size: 22px; font-weight: 800; width: 100%; padding: 4px 0; border-bottom: 1px dashed transparent; }

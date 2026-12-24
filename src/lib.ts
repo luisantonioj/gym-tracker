@@ -31,6 +31,11 @@ export const step = (u: Unit) => (u === 'kg' ? 2.5 : 5);
 
 export const sortedSessions = (s: State) => [...s.sessions].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : (b.start ?? 0) - (a.start ?? 0)));
 
+/** Date a routine was last done, or '' if never. */
+export const lastDone = (s: State, id: string) => sortedSessions(s).find((x) => x.routine === id)?.date ?? '';
+/** Routines with the one done longest ago first. */
+export const routinesByDue = (s: State) => [...s.routines].sort((a, b) => lastDone(s, a.id).localeCompare(lastDone(s, b.id)));
+
 /** Most recent logged item for an exercise, excluding the given session. */
 export function lastItem(s: State, ex: string, excludeId?: string): { item: Item; session: Session } | null {
   for (const sess of sortedSessions(s)) {

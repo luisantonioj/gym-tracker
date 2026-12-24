@@ -1,6 +1,6 @@
 import { startWorkout, toggleCreatine } from '../actions';
 import { Icon } from '../components/Icon';
-import { addDays, creatineStreak, dayKey, fmtDur, relDay, setCount, sortedSessions, summary, weekStart } from '../lib';
+import { addDays, creatineStreak, dayKey, fmtDur, lastDone, relDay, routinesByDue, setCount, sortedSessions, summary, weekStart } from '../lib';
 import { exercise, useApp } from '../store';
 
 const DAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
@@ -23,8 +23,8 @@ export function Home({ go }: { go: (v: string) => void }) {
   }
 
   // Suggest the routine done longest ago.
-  const lastDone = (id: string) => sessions.find((x) => x.routine === id)?.date ?? '';
-  const next = [...s.routines].sort((a, b) => (lastDone(a.id) < lastDone(b.id) ? -1 : 1))[0];
+  const next = routinesByDue(s)[0];
+  const nextLast = next && lastDone(s, next.id);
   const last = sessions[0];
   const took = !!s.creatine[today];
   const cStreak = creatineStreak(s.creatine);
@@ -45,7 +45,7 @@ export function Home({ go }: { go: (v: string) => void }) {
         </button>
       ) : next ? (
         <button className="hero" onClick={() => { startWorkout(next.id); go('workout'); }}>
-          <small>Up next{lastDone(next.id) ? ` · last done ${relDay(lastDone(next.id)).toLowerCase()}` : ''}</small>
+          <small>Up next{nextLast ? ` · Last done: ${relDay(nextLast)}` : ''}</small>
           <b>{next.name}</b>
           <span className="hero-sub">{next.items.map((i) => exercise(i.ex, s).name).slice(0, 4).join(', ')}{next.items.length > 4 ? '…' : ''}</span>
           <Icon n="play" s={28} />

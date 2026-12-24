@@ -4,7 +4,7 @@ A simple, offline-first gym tracker for your phone. Built with Vite, React, Type
 
 ## What it does
 
-- **One-tap start**: Home suggests the routine you did longest ago (Push, Pull & shoulders, Legs & biceps). You can also start an empty workout.
+- **One-tap start**: Home suggests the routine you did longest ago (Push, Pull & shoulders, Legs & biceps). The Workout tab lists every routine, and you can start an empty workout.
 - **Fast logging**: every set is pre-filled with last time's weight and reps. Tap ✓ to log it, or type over it first.
 - **Warm-up sets**: tap a set number to mark it W, or add one from the ⋯ menu. Warm-ups stay out of volume, bests and weight suggestions.
 - **Rest timer** starts on its own after each set and stays visible on every tab, with a beep and a vibration when it ends. Set a different rest for any exercise from its ⋯ menu.
