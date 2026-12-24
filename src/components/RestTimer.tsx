@@ -14,6 +14,9 @@ function beep() {
 /** Unlocks audio on iOS; call from a tap. */
 export function primeAudio() { try { beepCtx ??= new AudioContext(); void beepCtx.resume(); } catch { /* ignore */ } }
 
+/** How long "Go!" stays up before the timer closes itself. */
+const LINGER = 30_000;
+
 export function RestTimer({ endAt, total, onChange }: { endAt: number; total: number; onChange: (endAt: number | null, total?: number) => void }) {
   const [now, setNow] = useState(Date.now());
   const fired = useRef(false);
@@ -24,8 +27,10 @@ export function RestTimer({ endAt, total, onChange }: { endAt: number; total: nu
   }, []);
   const left = Math.max(0, Math.ceil((endAt - now) / 1000));
   useEffect(() => {
-    if (left === 0 && !fired.current) { fired.current = true; beep(); }
+    if (left === 0 && !fired.current && Date.now() - endAt < LINGER) { fired.current = true; beep(); }
   }, [left]);
+  const stale = now - endAt > LINGER;
+  useEffect(() => { if (stale) onChange(null); }, [stale]);
   const pct = total ? Math.min(100, (left / total) * 100) : 0;
   return (
     <div className={left ? 'rest' : 'rest over'} role="timer" aria-live="off">

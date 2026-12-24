@@ -36,4 +36,5 @@ export type State = {
   cues: Record<string, string>;
   custom: Exercise[];
   active: Session | null;
+  rest: { endAt: number; total: number } | null; // running rest timer
 };

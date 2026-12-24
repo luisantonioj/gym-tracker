@@ -43,6 +43,7 @@ function initial(): State {
     cues: { ...(seed.cues as Record<string, string>) },
     custom: [],
     active: null,
+    rest: null,
   };
 }
 

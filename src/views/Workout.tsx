@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import { addExercise, discardWorkout, finishWorkout, moveItem, patchActive, removeItem, setCue, updateItem, updateSet } from '../actions';
+import { addExercise, discardWorkout, finishWorkout, moveItem, patchActive, removeItem, setCue, setRest, updateItem, updateSet } from '../actions';
 import { Art } from '../components/Art';
 import { Icon } from '../components/Icon';
 import { NumInput } from '../components/NumInput';
 import { Picker } from '../components/Picker';
-import { primeAudio, RestTimer } from '../components/RestTimer';
+import { primeAudio } from '../components/RestTimer';
 import { Sheet } from '../components/Sheet';
 import { fmtDur, fmtW, hint, lastItem, prefill, step, summary, topSet } from '../lib';
 import { exercise, useApp } from '../store';
@@ -15,7 +15,6 @@ export function Workout({ go }: { go: (v: string) => void }) {
   const a = s.active;
   const [picker, setPicker] = useState(false);
   const [finish, setFinish] = useState(false);
-  const [rest, setRest] = useState<{ endAt: number; total: number } | null>(null);
   const [info, setInfo] = useState<string | null>(null);
   const [, tick] = useState(0);
   useEffect(() => { const t = setInterval(() => tick((x) => x + 1), 30000); return () => clearInterval(t); }, []);
@@ -104,7 +103,6 @@ export function Workout({ go }: { go: (v: string) => void }) {
       <button className="btn wide add" onClick={() => setPicker(true)}><Icon n="plus" /> Add exercise</button>
       <button className="btn ghost wide danger" onClick={() => { if (confirmDiscard(editing)) { discardWorkout(); go('home'); } }}>{editing ? 'Cancel edit (deletes this workout)' : 'Discard workout'}</button>
 
-      {rest && <RestTimer endAt={rest.endAt} total={rest.total} onChange={(endAt, total) => setRest(endAt ? { endAt, total: total ?? rest.total } : null)} />}
       {picker && <Picker onClose={() => setPicker(false)} onPick={(id) => { addExercise(id); setPicker(false); }} />}
       {info && <HowTo ex={info} onClose={() => setInfo(null)} />}
       {finish && <Finish a={a} onClose={() => setFinish(false)} onDone={() => { setFinish(false); go(editing ? 'history' : 'home'); }} />}

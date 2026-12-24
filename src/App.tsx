@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+import { setRest } from './actions';
 import { Icon } from './components/Icon';
+import { RestTimer } from './components/RestTimer';
 import { useApp } from './store';
 import { History } from './views/History';
 import { Home } from './views/Home';
@@ -49,6 +51,7 @@ export function App() {
         {v === 'settings' && <Settings go={go} />}
         {v === 'routines' && <Routines go={go} />}
       </main>
+      {s.active && s.rest && <RestTimer endAt={s.rest.endAt} total={s.rest.total} onChange={(endAt, total) => setRest(endAt ? { endAt, total: total ?? endAt - Date.now() } : null)} />}
     </div>
   );
 }

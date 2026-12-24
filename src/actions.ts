@@ -40,10 +40,11 @@ export function finishWorkout(extra: Partial<Session>) {
       .map((i) => ({ ...i, sets: i.sets.filter((x) => x.done) }))
       .filter((i) => i.sets.length || i.note);
     const done: Session = { ...s.active, ...extra, items, end: s.active.end ?? Date.now() };
-    return { ...s, active: null, sessions: items.length ? [...s.sessions, done] : s.sessions };
+    return { ...s, active: null, rest: null, sessions: items.length ? [...s.sessions, done] : s.sessions };
   });
 }
-export const discardWorkout = () => setState((s) => ({ ...s, active: null }));
+export const discardWorkout = () => setState((s) => ({ ...s, active: null, rest: null }));
+export const setRest = (rest: State['rest']) => setState((s) => ({ ...s, rest }));
 
 export const patchActive = (p: Partial<Session>) => mapActive((a) => ({ ...a, ...p }));
 export const updateItem = (idx: number, fn: (i: Item) => Item) =>
