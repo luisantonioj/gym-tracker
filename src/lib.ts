@@ -49,6 +49,29 @@ export const topSet = (i: Item): SetEntry | null =>
     return a > b || (a === b && (x.r ?? 0) > (best.r ?? 0)) ? x : best;
   }, null);
 
+/**
+ * What a set will be logged as if you tick it without typing: last time's numbers for that set,
+ * unless you already changed the weight or reps on an earlier set today, which then carries down.
+ */
+export function prefill(it: Item, si: number, prev?: Item): { w: number; r: number } {
+  const unit = it.sets[si].u;
+  const old = prev ? doneSets(prev) : [];
+  const last = (k: number) => {
+    const p = old[Math.min(k, old.length - 1)];
+    return p && { w: +toUnit(p.w ?? 0, p.u, unit).toFixed(1), r: p.r ?? it.target };
+  };
+  const pick = (f: 'w' | 'r', fallback: number) => {
+    for (let k = si - 1; k >= 0; k--) {
+      const v = it.sets[k][f];
+      if (v === null) continue;
+      if (v !== last(k)?.[f]) return v;
+      break;
+    }
+    return last(si)?.[f] ?? fallback;
+  };
+  return { w: pick('w', 0), r: pick('r', it.target) };
+}
+
 export const repsLine = (i: Item) => doneSets(i).map((x) => x.r ?? 0).join(' · ');
 export function summary(i: Item) {
   const t = topSet(i);

@@ -6,7 +6,7 @@ import { NumInput } from '../components/NumInput';
 import { Picker } from '../components/Picker';
 import { primeAudio, RestTimer } from '../components/RestTimer';
 import { Sheet } from '../components/Sheet';
-import { fmtDur, fmtW, hint, lastItem, step, summary, toUnit, topSet } from '../lib';
+import { fmtDur, fmtW, hint, lastItem, prefill, step, summary, topSet } from '../lib';
 import { exercise, useApp } from '../store';
 import type { Item, Session } from '../types';
 
@@ -37,13 +37,8 @@ export function Workout({ go }: { go: (v: string) => void }) {
     const x = it.sets[si];
     if (x.done) { updateSet(idx, si, { done: false }); return; }
     primeAudio();
-    const p = prev?.sets[Math.min(si, prev.sets.length - 1)];
-    const before = it.sets.slice(0, si).reverse().find((y) => y.w !== null || y.r !== null);
-    updateSet(idx, si, {
-      done: true,
-      w: x.w ?? before?.w ?? (p ? toUnit(p.w ?? 0, p.u, x.u) : 0),
-      r: x.r ?? before?.r ?? p?.r ?? it.target,
-    });
+    const pre = prefill(it, si, prev);
+    updateSet(idx, si, { done: true, w: x.w ?? pre.w, r: x.r ?? pre.r });
     if (!editing && s.settings.rest > 0) setRest({ endAt: Date.now() + s.settings.rest * 1000, total: s.settings.rest });
   };
 
@@ -83,12 +78,13 @@ export function Workout({ go }: { go: (v: string) => void }) {
               <div className="set-row head"><span>Set</span><span>Previous</span><span>{unit}</span><span>Reps</span><span /></div>
               {it.sets.map((x, si) => {
                 const p = prev?.sets[si];
+                const pre = prefill(it, si, prev);
                 return (
                   <div className={x.done ? 'set-row done' : 'set-row'} key={si}>
                     <span className="set-n">{si + 1}</span>
                     <span className="set-prev">{p ? `${fmtW(p.w, p.u)} × ${p.r}` : '—'}</span>
-                    <NumInput decimal label={`Set ${si + 1} weight`} placeholder={p ? String(+toUnit(p.w ?? 0, p.u, x.u).toFixed(1)) : '0'} value={x.w} onValue={(w) => updateSet(idx, si, { w })} />
-                    <NumInput label={`Set ${si + 1} reps`} placeholder={String(p?.r ?? it.target)} value={x.r} onValue={(r) => updateSet(idx, si, { r })} />
+                    <NumInput decimal label={`Set ${si + 1} weight`} placeholder={String(pre.w)} value={x.w} onValue={(w) => updateSet(idx, si, { w })} />
+                    <NumInput label={`Set ${si + 1} reps`} placeholder={String(pre.r)} value={x.r} onValue={(r) => updateSet(idx, si, { r })} />
                     <button className="check" onClick={() => onCheck(idx, si, it, prev)} aria-label={x.done ? 'Mark set not done' : 'Mark set done'} aria-pressed={x.done}><Icon n="check" s={20} /></button>
                   </div>
                 );
@@ -98,7 +94,7 @@ export function Workout({ go }: { go: (v: string) => void }) {
               <button className="btn ghost sm" onClick={() => updateItem(idx, (i) => ({ ...i, sets: [...i.sets, { ...(i.sets.at(-1) ?? { w: null, r: null, u: unit }), done: false }] }))}><Icon n="plus" s={16} /> Set</button>
               {it.sets.length > 1 && <button className="btn ghost sm" onClick={() => updateItem(idx, (i) => ({ ...i, sets: i.sets.slice(0, -1) }))}>− Set</button>}
               <button className="btn ghost sm" onClick={() => updateItem(idx, (i) => ({ ...i, sets: i.sets.map((y) => ({ ...y, u: unit === 'kg' ? 'lbs' : 'kg', w: y.w })) }))} title="Switch unit">{unit === 'kg' ? 'kg → lbs' : 'lbs → kg'}</button>
-              <WeightStep it={it} idx={idx} />
+              <WeightStep it={it} idx={idx} prev={prev} />
             </div>
             <textarea className="note" rows={1} placeholder="Note (form, machine setting, how it felt…)" value={it.note} onChange={(ev) => updateItem(idx, (i) => ({ ...i, note: ev.target.value }))} />
           </section>
@@ -121,9 +117,9 @@ function confirmDiscard(editing: boolean) {
 }
 
 /** Nudges all not-yet-done sets by one plate step. */
-function WeightStep({ it, idx }: { it: Item; idx: number }) {
+function WeightStep({ it, idx, prev }: { it: Item; idx: number; prev?: Item }) {
   const u = it.sets[0]?.u ?? 'lbs';
-  const bump = (d: number) => updateItem(idx, (i) => ({ ...i, sets: i.sets.map((y) => (y.done ? y : { ...y, w: Math.max(0, (y.w ?? 0) + d) })) }));
+  const bump = (d: number) => updateItem(idx, (i) => ({ ...i, sets: i.sets.map((y, k) => (y.done ? y : { ...y, w: Math.max(0, (y.w ?? prefill(i, k, prev).w) + d) })) }));
   return (
     <span className="stepper">
       <button className="btn ghost sm" onClick={() => bump(-step(u))} aria-label="Lower weight">−{step(u)}</button>
